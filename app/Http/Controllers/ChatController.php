@@ -50,7 +50,11 @@ class ChatController extends Controller
     private function buildContext($wellId, $userMessage)
     {
         $systemPrompt = "You are Drill AI, an expert assistant for well drilling data analysis. Answer the user's questions based on the provided well data. Be concise and helpful.";
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> refs/remotes/origin/feat/build-well-drilling-platform
         $context = [
             ['role' => 'system', 'content' => $systemPrompt]
         ];
@@ -66,7 +70,11 @@ class ChatController extends Controller
                 $context[] = ['role' => 'system', 'content' => $wellDataContext];
             }
         }
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> refs/remotes/origin/feat/build-well-drilling-platform
         $context[] = ['role' => 'user', 'content' => $userMessage];
 
         return $context;

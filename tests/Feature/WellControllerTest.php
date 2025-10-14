@@ -12,6 +12,11 @@ class WellControllerTest extends TestCase
 {
 	use RefreshDatabase;
 
+	/**
+	 * Test file upload and data processing.
+	 *
+	 * @return void
+	 */
 	public function test_can_upload_well_data_file()
 	{
 		Storage::fake('local');
@@ -38,6 +43,11 @@ class WellControllerTest extends TestCase
 		$this->assertDatabaseCount('well_data_points', 2);
 	}
 
+	/**
+	 * Test fetching all wells.
+	 *
+	 * @return void
+	 */
 	public function test_can_fetch_all_wells()
 	{
 		Well::factory()->count(3)->create();
@@ -48,6 +58,11 @@ class WellControllerTest extends TestCase
 			->assertJsonCount(3);
 	}
 
+	/**
+	 * Test fetching a single well with its data.
+	 *
+	 * @return void
+	 */
 	public function test_can_fetch_single_well_with_data()
 	{
 		$well = Well::factory()->create();

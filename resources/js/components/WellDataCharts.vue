@@ -46,10 +46,10 @@ const rockChartOptions = {
   indexAxis: 'y',
   scales: {
     x: { stacked: true, suggestedMax: 1 },
-    y: { 
-        stacked: true, 
-        reverse: true, 
-        title: { display: true, text: 'Depth (m)' } 
+    y: {
+      stacked: true,
+      reverse: true,
+      title: { display: true, text: 'Depth (m)' }
     },
   },
   plugins: { legend: { display: true, position: 'top' } }
