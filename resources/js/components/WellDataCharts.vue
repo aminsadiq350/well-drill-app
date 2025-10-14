@@ -1,26 +1,53 @@
 <template>
-  <div class="grid grid-cols-3 gap-4">
-    <!-- Rock Composition Chart -->
-    <div class="col-span-1 bg-gray-50 p-4 rounded-lg">
-      <h3 class="text-lg font-semibold mb-2 text-center">Rock Composition</h3>
-      <div class="h-[600px]">
-        <Bar :data="rockCompositionData" :options="rockChartOptions" />
+  <div>
+    <!-- Sticky Header -->
+    <div class="grid grid-cols-3 gap-4 bg-gray-50 p-4 rounded-t-lg sticky top-0 z-10">
+      <div class="col-span-1 text-center">
+        <h3 class="text-lg font-semibold">Rock Composition</h3>
+        <div class="flex justify-center flex-wrap">
+          <div v-for="item in rockCompositionData.datasets" :key="item.label" class="flex items-center mr-4">
+            <div :style="{ backgroundColor: item.backgroundColor }" class="w-12 h-4 mr-2"></div>
+            <span>{{ item.label }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-1 text-center">
+        <h3 class="text-lg font-semibold">DT</h3>
+        <div class="flex justify-center flex-wrap">
+          <div class="flex items-center">
+            <div :style="{ backgroundColor: dtChartData.datasets[0].borderColor }" class="w-12 h-4 mr-2"></div>
+            <span>{{ dtChartData.datasets[0].label }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-1 text-center">
+        <h3 class="text-lg font-semibold">GR</h3>
+        <div class="flex justify-center flex-wrap">
+          <div class="flex items-center">
+            <div :style="{ backgroundColor: grChartData.datasets[0].borderColor }" class="w-12 h-4 mr-2"></div>
+            <span>{{ grChartData.datasets[0].label }}</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- DT Chart -->
-    <div class="col-span-1 bg-gray-50 p-4 rounded-lg">
-      <h3 class="text-lg font-semibold mb-2 text-center">DT</h3>
-      <div class="h-[600px]">
-        <Line :data="dtChartData" :options="lineChartOptions('DT')" />
-      </div>
-    </div>
+    <!-- Scrollable Chart Area -->
+    <div class="h-[600px] overflow-y-auto" ref="scrollContainer">
+      <div class="grid grid-cols-3 gap-4">
+        <!-- Rock Composition Chart -->
+        <div class="col-span-1">
+          <Bar :data="rockCompositionData" :options="rockChartOptions" :style="{ height: chartHeight }" />
+        </div>
 
-    <!-- GR Chart -->
-    <div class="col-span-1 bg-gray-50 p-4 rounded-lg">
-      <h3 class="text-lg font-semibold mb-2 text-center">GR</h3>
-      <div class="h-[600px]">
-        <Line :data="grChartData" :options="lineChartOptions('GR')" />
+        <!-- DT Chart -->
+        <div class="col-span-1">
+          <Line :data="dtChartData" :options="lineChartOptions('DT')" :style="{ height: chartHeight }" />
+        </div>
+
+        <!-- GR Chart -->
+        <div class="col-span-1">
+          <Line :data="grChartData" :options="lineChartOptions('GR')" :style="{ height: chartHeight }" />
+        </div>
       </div>
     </div>
   </div>
@@ -40,51 +67,113 @@ const props = defineProps({
   },
 });
 
+const chartHeight = computed(() => {
+  const calculatedHeight = props.wellDataPoints.length * 2;
+  return `${Math.max(calculatedHeight, 600)}px`;
+});
+
 const rockChartOptions = {
   responsive: true,
   maintainAspectRatio: false,
   indexAxis: 'y',
   scales: {
-    x: { stacked: true, suggestedMax: 1 },
+    x: {
+      stacked: true,
+      title: { display: false },
+      max: 100,
+      position: 'top'
+    },
     y: {
       stacked: true,
-      reverse: true,
-      title: { display: true, text: 'Depth (m)' }
+      reverse: false,
+      title: { display: true, text: 'Depth (m)' },
+      ticks: {
+        callback: function (value, index, values) {
+          // Display a label only for every 10th tick
+          return index % 10 === 0 ? this.getLabelForValue(value) : '';
+        }
+      }
     },
   },
-  plugins: { legend: { display: true, position: 'top' } }
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      callbacks: {
+        label: function (context) {
+          let label = context.dataset.label || '';
+          if (label) {
+            label += ': ';
+          }
+          if (context.parsed.x !== null) {
+            label += `${context.parsed.x.toFixed(2)}%`;
+          }
+          return label;
+        }
+      }
+    }
+  }
 };
 
-const lineChartOptions = (label) => ({
-  responsive: true,
-  maintainAspectRatio: false,
-  indexAxis: 'y',
-  scales: { y: { reverse: true, title: { display: true, text: 'Depth (m)' } } },
-  plugins: { legend: { display: false } }
-});
+const lineChartOptions = (label) => {
+  const range = label === 'DT' ? dtAxisRange.value : grAxisRange.value;
+  const stepSize = label === 'DT' ? 10 : 20;
+
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    indexAxis: 'y',
+    scales: {
+      x: {
+        position: 'top',
+        min: range.min,
+        max: range.max,
+        ticks: { stepSize }
+      },
+      y: { display: false, reverse: false }
+    },
+    plugins: { legend: { display: false } }
+  };
+};
 
 const rockCompositionData = computed(() => {
   const labels = props.wellDataPoints.map(p => p.depth);
+  const toPercentage = (value) => value * 100;
+
   return {
     labels,
     datasets: [
-      { label: 'SH', backgroundColor: '#FF6384', data: props.wellDataPoints.map(p => p.percent_sh) },
-      { label: 'SS', backgroundColor: '#36A2EB', data: props.wellDataPoints.map(p => p.percent_ss) },
-      { label: 'LS', backgroundColor: '#FFCE56', data: props.wellDataPoints.map(p => p.percent_ls) },
-      { label: 'DOL', backgroundColor: '#4BC0C0', data: props.wellDataPoints.map(p => p.percent_dol) },
-      { label: 'ANH', backgroundColor: '#9966FF', data: props.wellDataPoints.map(p => p.percent_anh) },
-      { label: 'Coal', backgroundColor: '#000000', data: props.wellDataPoints.map(p => p.percent_coal) },
-      { label: 'Salt', backgroundColor: '#C9CBCF', data: props.wellDataPoints.map(p => p.percent_salt) },
+      { label: 'SH', backgroundColor: '#FF6384', data: props.wellDataPoints.map(p => toPercentage(p.percent_sh)) },
+      { label: 'SS', backgroundColor: '#36A2EB', data: props.wellDataPoints.map(p => toPercentage(p.percent_ss)) },
+      { label: 'LS', backgroundColor: '#FFCE56', data: props.wellDataPoints.map(p => toPercentage(p.percent_ls)) },
+      { label: 'DOL', backgroundColor: '#4BC0C0', data: props.wellDataPoints.map(p => toPercentage(p.percent_dol)) },
+      { label: 'ANH', backgroundColor: '#9966FF', data: props.wellDataPoints.map(p => toPercentage(p.percent_anh)) },
+      { label: 'Coal', backgroundColor: '#FFA500', data: props.wellDataPoints.map(p => toPercentage(p.percent_coal)) },
+      { label: 'Salt', backgroundColor: '#C9CBCF', data: props.wellDataPoints.map(p => toPercentage(p.percent_salt)) },
     ],
   };
 });
+
+const dtValues = computed(() => props.wellDataPoints.map(p => p.dt / 10));
+const grValues = computed(() => props.wellDataPoints.map(p => p.gr / 10));
+
+const getAxisRange = (values, interval) => {
+  if (values.length === 0) return { min: 0, max: interval };
+  const minVal = Math.min(...values);
+  const maxVal = Math.max(...values);
+  const min = Math.floor(minVal / interval) * interval;
+  const max = Math.ceil(maxVal / interval) * interval;
+  return { min, max };
+};
+
+const dtAxisRange = computed(() => getAxisRange(dtValues.value, 10));
+const grAxisRange = computed(() => getAxisRange(grValues.value, 20));
 
 const dtChartData = computed(() => ({
   labels: props.wellDataPoints.map(p => p.depth),
   datasets: [{
     label: 'DT',
     borderColor: '#FF6384',
-    data: props.wellDataPoints.map(p => p.dt),
+    data: dtValues.value,
     fill: false,
     tension: 0.1,
     pointRadius: 0
@@ -96,7 +185,7 @@ const grChartData = computed(() => ({
   datasets: [{
     label: 'GR',
     borderColor: '#36A2EB',
-    data: props.wellDataPoints.map(p => p.gr),
+    data: grValues.value,
     fill: false,
     tension: 0.1,
     pointRadius: 0

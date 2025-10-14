@@ -1,19 +1,29 @@
 <template>
   <div class="flex h-screen bg-gray-100 font-sans">
     <!-- Left Sidebar: Well List -->
-    <div class="w-1/4 bg-white border-r p-4 overflow-y-auto">
-      <h2 class="text-xl font-bold mb-4">Well List</h2>
-      <div v-if="wells.length > 0">
-        <ul>
-          <li v-for="well in wells" :key="well.id" @click="selectWell(well)"
-            class="p-2 rounded-lg cursor-pointer hover:bg-gray-200"
-            :class="{ 'bg-blue-500 text-white': selectedWell && selectedWell.id === well.id }">
-            <p class="font-semibold">{{ well.name }}</p>
-          </li>
-        </ul>
+    <div
+      :class="['bg-white border-r p-4 overflow-y-auto transition-all duration-300', isLeftSidebarCollapsed ? 'w-16' : 'w-64']">
+      <div class="flex items-center justify-between mb-4">
+        <h2 v-if="!isLeftSidebarCollapsed" class="text-xl font-bold">Well List</h2>
+        <button @click="toggleLeftSidebar" class="p-2 rounded-md hover:bg-gray-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
-      <div v-else>
-        <p class="text-gray-500">No wells found. Upload a file to get started.</p>
+      <div v-if="!isLeftSidebarCollapsed">
+        <div v-if="wells.length > 0">
+          <ul>
+            <li v-for="well in wells" :key="well.id" @click="selectWell(well)"
+              class="p-2 rounded-lg cursor-pointer hover:bg-gray-200"
+              :class="{ 'bg-blue-500 text-white': selectedWell && selectedWell.id === well.id }">
+              <p class="font-semibold">{{ well.name }}</p>
+            </li>
+          </ul>
+        </div>
+        <div v-else>
+          <p class="text-gray-500">No wells found. Upload a file to get started.</p>
+        </div>
       </div>
     </div>
 
@@ -43,7 +53,7 @@
     </div>
 
     <!-- Right Sidebar: Chatbot -->
-    <div class="w-1/3 bg-white border-l flex flex-col">
+    <div class="w-96 bg-white border-l flex flex-col">
       <div class="p-4 border-b">
         <h2 class="text-xl font-bold">Drill AI</h2>
       </div>
@@ -67,6 +77,11 @@ const selectedWell = ref(null);
 const wellData = ref([]);
 const loadingData = ref(false);
 const showUploadModal = ref(false);
+const isLeftSidebarCollapsed = ref(false);
+
+const toggleLeftSidebar = () => {
+  isLeftSidebarCollapsed.value = !isLeftSidebarCollapsed.value;
+};
 
 const fetchWells = async () => {
   try {
