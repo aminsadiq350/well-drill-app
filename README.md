@@ -1,6 +1,6 @@
 # 🛠️ **Author:** Amin Sadiq | Well Drill App
 **Tech Stack:** Laravel 12 (Backend) · Vue.js 3 (Frontend) · Tailwind CSS · MySQL · Chart.js · Lama (Bytez.com AI Model)  
-**Deployment Target:** AWS (EC2) 
+**Deployment Target:** AWS (EC2)
 **Live URL:** [https://cambioml.vividmedia.ae](https://cambioml.vividmedia.ae)
 
 ---
