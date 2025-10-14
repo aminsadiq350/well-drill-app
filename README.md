@@ -1,8 +1,7 @@
-# 🛠️ Well Drill App
-**Author:** Amin Sadiq
+# 🛠️ **Author:** Amin Sadiq | Well Drill App
 **Tech Stack:** Laravel 12 (Backend) · Vue.js 3 (Frontend) · Tailwind CSS · MySQL · Chart.js · Lama (Bytez.com AI Model)  
 **Deployment Target:** AWS (EC2) 
-**Live Demo:** [https://cambioml.vividmedia.ae](https://cambioml.vividmedia.ae)
+**Live URL:** [https://cambioml.vividmedia.ae](https://cambioml.vividmedia.ae)
 
 ---
 
@@ -228,7 +227,7 @@ A GitHub Actions pipeline is configured to:
 4. AI-powered geological insight generation (via Lama)
 5. Deployment overview on AWS
 
-*(Demo video link to be added here once uploaded)*
+Demo video available at: [https://www.loom.com/share/1aae3177bf9d4bbb918f68575b066406?sid=8b5b034b-ef18-4c16-bfa7-d9bfb55298dc](https://www.loom.com/share/1aae3177bf9d4bbb918f68575b066406?sid=8b5b034b-ef18-4c16-bfa7-d9bfb55298dc)
 
 ---
 
