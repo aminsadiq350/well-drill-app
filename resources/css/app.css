@@ -1,11 +1,6 @@
-@import 'tailwindcss';
-
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
-
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-}
+/*
+ * With Tailwind CSS v4 and the @tailwindcss/vite plugin,
+ * this file is no longer needed for the @tailwind directives.
+ * It can be used to import other CSS files or for custom CSS.
+ * For our purposes, it can be empty.
+ */
