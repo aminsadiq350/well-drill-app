@@ -1,4 +1,3 @@
-```markdown
 # 🛠️ Well Drill App
 **Author:** Amin Sadiq
 **Tech Stack:** Laravel 12 (Backend) · Vue.js 3 (Frontend) · Tailwind CSS · MySQL · Chart.js · Lama (Bytez.com AI Model)  
