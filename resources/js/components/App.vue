@@ -49,6 +49,9 @@
       </div>
       <Chatbot :selected-well-id="selectedWell ? selectedWell.id : null" />
     </div>
+
+    <!-- Upload Modal -->
+    <UploadModal :show="showUploadModal" @close="closeUploadModal" @file-uploaded="handleFileUploaded" />
   </div>
 </template>
 
@@ -57,11 +60,13 @@ import { ref, onMounted } from 'vue';
 import axios from 'axios';
 import WellDataCharts from './WellDataCharts.vue';
 import Chatbot from './Chatbot.vue';
+import UploadModal from './UploadModal.vue';
 
 const wells = ref([]);
 const selectedWell = ref(null);
 const wellData = ref([]);
 const loadingData = ref(false);
+const showUploadModal = ref(false);
 
 const fetchWells = async () => {
   try {
@@ -87,7 +92,15 @@ const selectWell = async (well) => {
 };
 
 const openUploadModal = () => {
-  alert('Upload functionality to be implemented.');
+  showUploadModal.value = true;
+};
+
+const closeUploadModal = () => {
+  showUploadModal.value = false;
+};
+
+const handleFileUploaded = () => {
+  fetchWells();
 };
 
 onMounted(() => {
