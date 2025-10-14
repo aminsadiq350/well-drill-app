@@ -1,196 +1,253 @@
-
-**Author:** Amin Sadiq
-
+```markdown
 # 🛠️ Well Drill App
-
-**Tech Stack:** Laravel 12 (Backend) · Vue.js 3 (Frontend) · Tailwind CSS · MySQL · Chart.js · TinyLlama/TinyLlama-1.1B-Chat-v1.0 (Bytez Chatbot API)  
-**Deployment Target:** DigitalOcean (Cloud Hosted)
+**Author:** Amin Sadiq
+**Tech Stack:** Laravel 12 (Backend) · Vue.js 3 (Frontend) · Tailwind CSS · MySQL · Chart.js · Lama (Bytez.com AI Model)  
+**Deployment Target:** AWS (EC2) 
+**Live Demo:** [https://cambioml.vividmedia.ae](https://cambioml.vividmedia.ae)
 
 ---
 
 ## 📑 Table of Contents
-
-1. [Project Overview](#project-overview)  
+1. [Overview](#overview)  
 2. [Design Document](#design-document)  
-   - [1. Problem Statement](#1-problem-statement)  
-   - [2. Requirements](#2-requirements)  
-     - [2.1 Functional Requirements](#21-functional-requirements)  
-     - [2.2 Non-functional Requirements](#22-non-functional-requirements)  
-   - [3. Proposed Architecture](#3-proposed-architecture)  
-     - [3.1 Component Overview](#31-component-overview)  
-     - [3.2 Architecture Diagram](#32-architecture-diagram)  
-   - [4. Data Flow](#4-data-flow)  
-5. [Features](#5-features)  
-6. [Local Development Setup](#6-local-development-setup)  
-7. [CI/CD Pipeline](#7-cicd-pipeline)  
-8. [Deployment](#8-deployment)  
-9. [Demo Video](#9-demo-video)  
-10. [Maintainers & Reviewers](#10-maintainers--reviewers)  
-11. [Submission Notes](#11-submission-notes)  
+   - [Problem Statement](#problem-statement)  
+   - [Requirements](#requirements)  
+   - [Proposed Architecture](#proposed-architecture)  
+   - [Architecture Diagram](#architecture-diagram)  
+   - [Analysis](#analysis)  
+   - [Implementation and Deployment](#implementation-and-deployment)  
+   - [Maintenance and Monitoring](#maintenance-and-monitoring)  
+3. [Tech Stack](#tech-stack)  
+4. [Setup Instructions](#setup-instructions)  
+5. [CI/CD Pipeline](#cicd-pipeline)  
+6. [Demo Video](#demo-video)  
+7. [Deployment](#deployment)  
+8. [Contact](#contact)
 
 ---
 
-## 🚀 Project Overview
-
-**Well Drill App** is an intelligent web application designed to visualize subsurface rock compositions and assist geologists with AI-driven drilling insights.  
-It provides an interactive dashboard to upload and analyze well data, display depth-based charts, and interact with an AI chatbot capable of explaining drilling data in natural language.
-
-This project demonstrates **frontend engineering, backend integration, AI interaction, responsive design, and CI/CD practices**.
+## 🧩 Overview
+**Well Drill App** is an intelligent web platform designed to visualize subsurface rock compositions and assist geologists with AI-driven drilling insights.  
+Users can upload well log data, visualize composition through dynamic charts, and generate geological insights using integrated AI models.
 
 ---
 
-## 🧾 Design Document
+## 🧠 Design Document
 
-### 1. Problem Statement
-Geologists and drilling engineers need a streamlined way to **visualize and analyze well drilling data**, including rock compositions, sonic travel times (DT), and gamma-ray readings (GR).  
-Existing tools often lack **intuitive dashboards, AI assistance, and seamless data integration**, making it difficult to interpret complex subsurface data quickly.
+### 🧱 Problem Statement
+In geological drilling, understanding the subsurface composition is critical for decision-making. Traditional methods rely on manual interpretation of well log data, which is time-consuming, error-prone, and lacks predictive assistance.
 
-**Solution:**  
-Well Drill App provides:
-- An interactive dashboard for multiple wells
-- AI-powered insights through a chatbot interface
-- Dynamic data visualization (charts and tables)
-- Responsive UI for desktop, tablet, and mobile
+The **Well Drill App** solves this by:
+- Automating data parsing and visualization  
+- Offering real-time rock composition analysis  
+- Leveraging AI (via Lama model on Bytez) to interpret geological data intelligently  
 
 ---
 
-### 2. Requirements
+### 📋 Requirements
 
-#### 2.1 Functional Requirements
-- Display a **list of wells** with names and depths
-- Select a well to view detailed data
-- Upload well drilling data (Excel/CSV)
-- Parse and persist uploaded data in **MySQL**
-- Visualize:
-  - **Rock Composition:** %SH, %SS, %LS, %DOL, %ANH, %Coal, %Salt
-  - **DT** and **GR** curves
-- AI Chatbot capable of explaining uploaded data
-- Fully responsive design
+#### Functional
+- Upload and parse well log files  
+- Store and retrieve data via MySQL  
+- Display interactive composition and log charts (Chart.js)  
+- Provide AI-powered geological insights via Lama API on Bytez  
+- Offer filtering, dark/light mode (future enhancement)  
 
-#### 2.2 Non-functional Requirements
-- High code maintainability and modularity
-- Efficient frontend-backend communication
-- CI/CD pipeline for automated testing and builds
-- Secure handling of uploaded files and API keys
-- Scalable for multiple wells and large datasets
+#### Non-Functional
+- Scalable cloud-based architecture (AWS)  
+- Secure file storage and API endpoints  
+- Continuous Integration and Deployment through GitHub Actions  
+- Responsive design (TailwindCSS + Vue.js frontend)  
 
 ---
 
-### 3. Proposed Architecture
+### 🏗️ Proposed Architecture
 
-#### 3.1 Component Overview
+#### Overview
+The architecture follows a **modular full-stack structure** combining **Laravel 12** (backend) and **Vue.js** (frontend).  
+The backend handles file parsing, AI integration, and API management, while the frontend manages visualization and user interaction.
 
-| Layer       | Technology                | Description                                         |
-|------------ |---------------------------|--------------------------------------------------- |
-| Frontend    | Vue.js 3 + Tailwind CSS   | Dashboard, well list panel, file upload, Chart.js visualization, chatbot UI |
-| Backend     | Laravel 12 (PHP 8.2)      | API routes for file upload, chatbot requests, database interactions |
-| Database    | MySQL (DigitalOcean)       | Persistent storage for well data                  |
-| AI Service  | Microsoft PHI 3 Mini       | Natural language processing for chatbot           |
-| CI/CD       | GitHub Actions             | Automated build, test, and prepare deployment     |
+- **Frontend (Vue.js + Tailwind):**  
+  Handles UI, uploads, filters, and Chart.js-based data visualization.
+  
+- **Backend (Laravel 12):**  
+  Processes data, communicates with the Lama model API (via Bytez), and serves structured data to the frontend.
+  
+- **Database (MySQL):**  
+  Cloud-hosted on AWS for storing parsed drilling data and metadata.
+  
+- **AI Integration:**  
+  Lama (via [Bytez.com/models](https://bytez.com/models)) is used for geological interpretation and natural language insights.
+
+- **Hosting:**  
+  Deployed on **AWS EC2** using Nginx, with CI/CD via GitHub Actions.
 
 ---
 
-#### 3.2 Architecture Diagram
+### 🗺️ Architecture Diagram
+```plaintext
+        ┌────────────────────┐
+        │   User Interface   │
+        │ (Vue.js + Tailwind)│
+        └─────────┬──────────┘
+                  │
+                  ▼
+        ┌────────────────────┐
+        │     Laravel API    │
+        │ (Data + AI Bridge) │
+        └─────────┬──────────┘
+                  │
+         ┌────────┴────────┐
+         ▼                 ▼
+┌────────────────┐   ┌────────────────────┐
+│   AWS DB       │   │  Bytez AI (Lama)   │
+│  (MySQL Cloud) │   │ Geological Insights│
+└────────────────┘   └────────────────────┘
+                  │
+                  ▼
+          ┌────────────────┐
+          │   Chart.js UI  │
+          │  Visual Output │
+          └────────────────┘
+```
 
-                          ┌──────────────────────────┐
-                          │        Frontend          │
-                          │  Vue.js + Tailwind CSS   │
-                          │  - File Upload           │
-                          │  - Well Visualization    │
-                          │  - Chatbot Interface     │
-                          └──────────┬───────────────┘
-                                     │
-                          API Calls (Axios / REST)
-                                     │
-                          ┌──────────▼───────────────┐
-                          │        Backend           │
-                          │   Laravel 12 (PHP 8.2)   │
-                          │   - Data Parsing         │
-                          │   - File Storage         │
-                          │   - Chatbot Endpoint     │
-                          └──────────┬───────────────┘
-                                     │
-                          MySQL (DigitalOcean Managed DB)
-                                     │
-                          ┌──────────▼───────────────┐
-                          │       AI Service         │
-                          │   Microsoft PHI 3 Mini   │
-                          │   - Data Explanation     │
-                          └──────────────────────────┘
+---
 
-4. Data Flow
-User selects a well from the sidebar.
-Uploads an Excel/CSV file containing well drilling data.
-Backend parses and stores the data in MySQL.
-Chart.js dynamically renders:
-Rock composition (%SH, %SS, %LS, %DOL, %ANH, %Coal, %Salt)
-DT and GR curves
-User queries chatbot; backend calls PHI 3 Mini API; response displayed in UI.
+### 📊 Analysis
 
-5. Features
-Well List Panel: Sidebar with wells and depths; dynamic selection updates dashboard.
-File Upload & Visualization: Upload Excel/CSV files; persistent storage; charts update automatically.
-Chart.js Visualizations: Stacked bar for rock composition, line charts for DT and GR.
-AI Chatbot: Microsoft PHI 3 Mini integrated via backend; explains uploaded data in natural language.
-Responsive UI: Tailwind CSS ensures smooth display on desktop, tablet, and mobile.
-CI/CD: GitHub Actions workflow automates testing, linting, and build processes.
+The architecture emphasizes:
 
-6. Local Development Setup
-Prerequisites
-PHP 8.2+
-Composer
-Node.js 18+
-MySQL (local or cloud)
-Backend Setup
-git clone [REPO_LINK]
-cd well-drill-app
+* **Scalability:** AWS infrastructure allows horizontal scaling for increased load.
+* **Reliability:** CI/CD ensures automatic testing and deployment, reducing downtime.
+* **Maintainability:** Clear separation between backend logic, AI services, and frontend UI.
+* **Performance:** Cached dependencies and minimized bundle builds ensure faster response.
+* **Security:** Use of environment variables, SSL, and controlled API keys for Bytez integration.
 
-composer install
+---
+
+### ⚙️ Implementation and Deployment
+
+#### Implementation Summary:
+
+* **Frontend:** Vue.js app for upload, filtering, and visualization with Chart.js
+* **Backend:** Laravel 12 REST API for file parsing, AI calls, and data management
+* **AI Model:** Lama (via Bytez.com API) integrated using Laravel HTTP client
+* **Database:** AWS (MySQL) for persistent well data storage
+* **Styling:** TailwindCSS for clean, responsive UI
+
+#### Deployment Summary:
+
+* Hosted on **AWS EC2** under domain: [https://cambioml.vividmedia.ae](https://cambioml.vividmedia.ae)
+* Reverse proxy via **Nginx**
+* Automatic build and deploy pipeline using **GitHub Actions**
+
+---
+
+### 🛠️ Maintenance and Monitoring
+
+* **Logging:** Centralized Laravel logs
+* **Backups:** Daily database snapshots via AWS automated backups (setup if needed)
+* **Error Alerts:** Email + Slack notifications from GitHub Actions (setup if needed)
+
+---
+
+## 💻 Tech Stack
+
+| Layer          | Technology                        |
+| -------------- | --------------------------------- |
+| Frontend       | Vue.js, TailwindCSS, Chart.js     |
+| Backend        | Laravel 12 (PHP 8.3)              |
+| Database       | MySQL (AWS)                    	 |
+| AI Integration | Lama Model via Bytez API          |
+| Hosting        | AWS EC2 + Nginx                   |
+| CI/CD          | GitHub Actions                    |
+
+---
+
+## ⚙️ Setup Instructions
+
+### Prerequisites
+
+* PHP 8.3+
+* Composer
+* Node.js 18+
+* NPM
+* MySQL Database
+
+### Steps
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/aminsadiq350/well-drill-app.git
+
+# 2. Install backend dependencies
+composer install --no-dev
+
+# 3. Install frontend dependencies
+npm install
+
+# 4. Create environment file
 cp .env.example .env
+
+# 5. Generate Laravel key
 php artisan key:generate
 
-# Configure database credentials in .env
+# 6. Configure .env (DB, Bytez API keys, AWS setup)
+
+# 7. Run migrations
 php artisan migrate
-php artisan serve
-Frontend Setup
-npm install
-npm run dev
-Access app:
-Backend: http://localhost:8000
-Frontend: http://localhost:5173
 
-7. CI/CD Pipeline
-Triggered on push to main branch.
-Steps:
-Checkout code
-Setup PHP & Composer dependencies
-Setup Node.js & NPM dependencies
-Run PHPUnit tests
-Lint and build frontend assets
-(Optional) Deploy to DigitalOcean
-Workflow file: .github/workflows/main.yml
+# 8. Build frontend
+npm run build
 
-8. Deployment
-Host Laravel backend and Vue frontend on DigitalOcean
-Configure environment variables for database and PHI API keys
-Set up HTTPS and domain routing
-Use CI/CD for automated builds and tests
-Verify file upload, charts, and chatbot functionality
+```
 
-9. Demo Video
-5-minute demo script includes:
-Project overview & architecture explanation
-UI walkthrough (well list, file upload, chart visualization)
-Chatbot integration demo
-Backend & database integration
-CI/CD pipeline explanation
-(Video link placeholder: [Demo Video Link Here])
+---
 
-10. Maintainers & Reviewers
-Developer: [Your Name Here]Reviewers: Lingjiekong, ghamry03, goldmermaid, techwithanirudh, EnergentAI
+## 🔁 CI/CD Pipeline
 
-11. Submission Notes
-All work committed to a private GitHub repository
-README contains the design document and instructions
-Repository link and deployed app URL to be shared in email to Energent.ai
-⚠️ Confidentiality Notice:This document contains proprietary information intended for Energent.ai review only. Redistribution or reuse without consent is prohibited.
+A GitHub Actions pipeline is configured to:
+
+1. Checkout code on push or pull request
+2. Setup PHP and Composer
+3. Setup Node.js and install dependencies
+4. Run Laravel and Vue tests
+5. Build frontend assets
+6. Deploy automatically to AWS EC2 on merge to `master`
+
+---
+
+## 🎥 Demo Video
+
+🎬 **Demo Duration:** 5 minutes
+
+**Includes:**
+
+1. Repository structure walkthrough
+2. Frontend UI demonstration
+3. File upload and chart visualization
+4. AI-powered geological insight generation (via Lama)
+5. Deployment overview on AWS
+
+*(Demo video link to be added here once uploaded)*
+
+---
+
+## 🚀 Deployment
+
+The Well Drill App is deployed on **AWS** and accessible publicly:
+
+🌐 **Production URL:** [https://cambioml.vividmedia.ae](https://cambioml.vividmedia.ae)
+🟢 **Environment:** Production
+🔁 **Branch:** `master`
+⚙️ **CI/CD:** GitHub Actions with automated build & deploy
+
+---
+
+## 📬 Contact
+
+For project inquiries or collaboration:
+
+**GitHub:** [aminsadiq350](https://github.com/aminsadiq350)
+**Email:** [s.amin@prodigitaldesigns.com](mailto:s.amin@prodigitaldesigns.com)
+```
