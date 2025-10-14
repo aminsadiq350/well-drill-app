@@ -227,7 +227,7 @@ A GitHub Actions pipeline is configured to:
 4. AI-powered geological insight generation (via Lama)
 5. Deployment overview on AWS
 
-Demo video available at: [https://www.loom.com/share/1aae3177bf9d4bbb918f68575b066406?sid=8b5b034b-ef18-4c16-bfa7-d9bfb55298dc](https://www.loom.com/share/1aae3177bf9d4bbb918f68575b066406?sid=8b5b034b-ef18-4c16-bfa7-d9bfb55298dc)
+Demo video available at: [https://www.loom.com/share/1aae3177bf9d4bbb918f68575b066406?sid=dbc69442-9b56-4ead-bc48-f480b174e4d0](https://www.loom.com/share/1aae3177bf9d4bbb918f68575b066406?sid=dbc69442-9b56-4ead-bc48-f480b174e4d0)
 
 ---
 
