@@ -1,5 +1,11 @@
 <template>
-  <div>
+  <div class="relative overflow-hidden" ref="chartContainer">
+    <!-- Custom Tooltip -->
+    <div ref="tooltipRef" v-if="tooltip.visible" :style="{ top: tooltip.top, left: tooltip.left }"
+      class="absolute bg-white border p-2 rounded shadow-lg z-20 pointer-events-none">
+      <div v-for="line in tooltip.lines" :key="line">{{ line }}</div>
+    </div>
+
     <!-- Sticky Header -->
     <div class="grid grid-cols-3 gap-4 bg-gray-50 p-4 rounded-t-lg sticky top-0 z-10">
       <div class="col-span-1 text-center">
@@ -54,7 +60,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, ref, reactive, nextTick } from 'vue';
 import { Bar, Line } from 'vue-chartjs';
 import { Chart as ChartJS, Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale, PointElement, LineElement } from 'chart.js';
 
@@ -67,12 +73,71 @@ const props = defineProps({
   },
 });
 
+const tooltip = reactive({
+  visible: false,
+  top: '0px',
+  left: '0px',
+  lines: [],
+});
+
 const chartHeight = computed(() => {
   const calculatedHeight = props.wellDataPoints.length * 2;
   return `${Math.max(calculatedHeight, 600)}px`;
 });
 
+const scrollContainer = ref(null);
+const tooltipRef = ref(null);
+const chartContainer = ref(null);
+
+const onHover = (event, chartElements, chart) => {
+  if (chartElements.length === 0) {
+    tooltip.visible = false;
+    return;
+  }
+
+  const index = chartElements[0].index;
+  const dataPoint = props.wellDataPoints[index];
+  if (!dataPoint) {
+    tooltip.visible = false;
+    return;
+  }
+
+  tooltip.lines = [
+    `Depth: ${dataPoint.depth} m`,
+    `DT: ${(dataPoint.dt / 10).toFixed(2)}`,
+    `GR: ${(dataPoint.gr / 10).toFixed(2)}`,
+    ...rockCompositionData.value.datasets.map(dataset => {
+      const value = dataset.data[index];
+      return `${dataset.label}: ${value.toFixed(2)}%`;
+    })
+  ];
+  tooltip.visible = true;
+
+  nextTick(() => {
+    if (!chartContainer.value || !tooltipRef.value) return;
+
+    const chartRect = chartContainer.value.getBoundingClientRect();
+    const tooltipRect = tooltipRef.value.getBoundingClientRect();
+    const nativeEvent = event.native;
+
+    let top = nativeEvent.clientY - chartRect.top + 10;
+    let left = nativeEvent.clientX - chartRect.left + 10;
+
+    if (nativeEvent.clientX + tooltipRect.width > chartRect.right) {
+      left = nativeEvent.clientX - chartRect.left - tooltipRect.width - 10;
+    }
+
+    if (nativeEvent.clientY + tooltipRect.height > chartRect.bottom) {
+      top = nativeEvent.clientY - chartRect.top - tooltipRect.height - 10;
+    }
+
+    tooltip.left = `${left}px`;
+    tooltip.top = `${top}px`;
+  });
+};
+
 const rockChartOptions = {
+  onHover,
   responsive: true,
   maintainAspectRatio: false,
   indexAxis: 'y',
@@ -97,20 +162,7 @@ const rockChartOptions = {
   },
   plugins: {
     legend: { display: false },
-    tooltip: {
-      callbacks: {
-        label: function (context) {
-          let label = context.dataset.label || '';
-          if (label) {
-            label += ': ';
-          }
-          if (context.parsed.x !== null) {
-            label += `${context.parsed.x.toFixed(2)}%`;
-          }
-          return label;
-        }
-      }
-    }
+    tooltip: { enabled: false }
   }
 };
 
@@ -119,6 +171,7 @@ const lineChartOptions = (label) => {
   const stepSize = label === 'DT' ? 10 : 20;
 
   return {
+    onHover,
     responsive: true,
     maintainAspectRatio: false,
     indexAxis: 'y',
@@ -131,7 +184,10 @@ const lineChartOptions = (label) => {
       },
       y: { display: false, reverse: false }
     },
-    plugins: { legend: { display: false } }
+    plugins: {
+      legend: { display: false },
+      tooltip: { enabled: false }
+    }
   };
 };
 
