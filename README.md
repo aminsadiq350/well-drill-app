@@ -1,11 +1,11 @@
-# 🛠️ **Author:** Amin Sadiq | Well Drill App
+# **Author:** Amin Sadiq | Well Drill App
 **Tech Stack:** Laravel 12 (Backend) · Vue.js 3 (Frontend) · Tailwind CSS · MySQL · Chart.js · Lama (Bytez.com AI Model)  
 **Deployment Target:** AWS (EC2)<br>
 **Live URL:** [https://cambioml.vividmedia.ae](https://cambioml.vividmedia.ae)
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 1. [Overview](#overview)  
 2. [Design Document](#design-document)  
    - [Problem Statement](#problem-statement)  
@@ -24,15 +24,15 @@
 
 ---
 
-## 🧩 Overview
+## Overview
 **Well Drill App** is an intelligent web platform designed to visualize subsurface rock compositions and assist geologists with AI-driven drilling insights.  
 Users can upload well log data, visualize composition through dynamic charts, and generate geological insights using integrated AI models.
 
 ---
 
-## 🧠 Design Document
+## Design Document
 
-### 🧱 Problem Statement
+### Problem Statement
 In geological drilling, understanding the subsurface composition is critical for decision-making. Traditional methods rely on manual interpretation of well log data, which is time-consuming, error-prone, and lacks predictive assistance.
 
 The **Well Drill App** solves this by:
@@ -42,7 +42,7 @@ The **Well Drill App** solves this by:
 
 ---
 
-### 📋 Requirements
+### Requirements
 
 #### Functional
 - Upload and parse well log files  
@@ -59,7 +59,7 @@ The **Well Drill App** solves this by:
 
 ---
 
-### 🏗️ Proposed Architecture
+### Proposed Architecture
 
 #### Overview
 The architecture follows a **modular full-stack structure** combining **Laravel 12** (backend) and **Vue.js** (frontend).  
@@ -82,7 +82,7 @@ The backend handles file parsing, AI integration, and API management, while the 
 
 ---
 
-### 🗺️ Architecture Diagram
+### Architecture Diagram
 ```plaintext
         ┌────────────────────┐
         │   User Interface   │
@@ -111,7 +111,7 @@ The backend handles file parsing, AI integration, and API management, while the 
 
 ---
 
-### 📊 Analysis
+### Analysis
 
 The architecture emphasizes:
 
@@ -123,7 +123,7 @@ The architecture emphasizes:
 
 ---
 
-### ⚙️ Implementation and Deployment
+### Implementation and Deployment
 
 #### Implementation Summary:
 
@@ -141,7 +141,7 @@ The architecture emphasizes:
 
 ---
 
-### 🛠️ Maintenance and Monitoring
+### Maintenance and Monitoring
 
 * **Logging:** Centralized Laravel logs
 * **Backups:** Daily database snapshots via AWS automated backups (setup if needed)
@@ -149,7 +149,7 @@ The architecture emphasizes:
 
 ---
 
-## 💻 Tech Stack
+## Tech Stack
 
 | Layer          | Technology                        |
 | -------------- | --------------------------------- |
@@ -162,7 +162,7 @@ The architecture emphasizes:
 
 ---
 
-## ⚙️ Setup Instructions
+## Setup Instructions
 
 ### Prerequisites
 
@@ -202,7 +202,7 @@ npm run build
 
 ---
 
-## 🔁 CI/CD Pipeline
+## CI/CD Pipeline
 
 A GitHub Actions pipeline is configured to:
 
@@ -215,9 +215,9 @@ A GitHub Actions pipeline is configured to:
 
 ---
 
-## 🎥 Demo Video
+## Demo Video
 
-🎬 **Demo Duration:** 5 minutes
+**Demo Duration:** 5 minutes
 
 **Includes:**
 
@@ -231,18 +231,18 @@ Demo video available at: [https://www.loom.com/share/1aae3177bf9d4bbb918f68575b0
 
 ---
 
-## 🚀 Deployment
+## Deployment
 
 The Well Drill App is deployed on **AWS** and accessible publicly:
 
-🌐 **Production URL:** [https://cambioml.vividmedia.ae](https://cambioml.vividmedia.ae)
-🟢 **Environment:** Production
-🔁 **Branch:** `master`
-⚙️ **CI/CD:** GitHub Actions with automated build & deploy
+**Production URL:** [https://cambioml.vividmedia.ae](https://cambioml.vividmedia.ae)
+**Environment:** Production
+**Branch:** `master`
+**CI/CD:** GitHub Actions with automated build & deploy
 
 ---
 
-## 📬 Contact
+## Contact
 
 For project inquiries or collaboration:
 
