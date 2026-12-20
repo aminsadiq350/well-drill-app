@@ -17,7 +17,7 @@ class ChatController extends Controller
     public function chat(Request $request)
     {
         $request->validate([
-            'message' => 'required|string',
+            'message' => 'required|string|max:2000',
             'well_id' => 'nullable|exists:wells,id',
         ]);
 

@@ -35,7 +35,7 @@ class WellController extends Controller
 	{
 		$request->validate([
 			'name' => 'required|string|max:255',
-			'file' => 'required|file|mimes:xlsx,xls,csv',
+			'file' => 'required|file|mimes:xlsx,xls,csv|max:10240', // 10 MB
 		]);
 
 		DB::beginTransaction();
@@ -60,7 +60,6 @@ class WellController extends Controller
 
 			return response()->json([
 				'message' => 'File upload failed. Please check the file format and try again.',
-				'error' => $e->getMessage(),
 			], 500);
 		}
 	}

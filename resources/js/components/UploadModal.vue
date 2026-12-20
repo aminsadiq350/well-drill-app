@@ -85,7 +85,7 @@ const submitFile = async () => {
 		close();
 	} catch (error) {
 		console.error('Error uploading file:', error);
-		errorMessage.value = 'File upload failed. Please check the console for details.';
+		errorMessage.value = 'File upload failed. Please check the file format and try again.';
 	} finally {
 		isUploading.value = false;
 	}

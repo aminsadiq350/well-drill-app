@@ -102,7 +102,7 @@ The tests cover spreadsheet upload, the import mapping, the well endpoints, and 
 
 - Each chat question stands alone. Earlier messages are not sent, so follow-ups such as "and 10 metres deeper?" do not work.
 - Depths must be written as numbers. "Two thousand feet" is not recognised.
-- The API has no authentication. Add it before deploying anywhere public.
+- The API has no authentication, so anyone who can reach it can read and upload wells. Uploads are limited to 10 MB and 10 a minute, and chat to 20 messages a minute. Add authentication and set `APP_DEBUG=false` before deploying anywhere public.
 - There is no automated deployment. [CICD_GUIDE.md](CICD_GUIDE.md) describes a GitHub Actions workflow that could be added.
 
 ## Contact
