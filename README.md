@@ -2,7 +2,7 @@
 
 A web application for well drilling data. Upload a well log spreadsheet, see rock composition charted by depth, and ask questions about the selected well through an AI chatbot.
 
-Built by Amin Sadiq in October 2025 as a take-home exercise, with Google Jules as an AI coding assistant. The chatbot's depth lookup was added in December 2026 with Claude Code.
+Built by Amin Sadiq in October 2025 as a take-home exercise, with Google Jules as an AI coding assistant.
 
 **Demo video (5 minutes):** [Watch on Loom](https://www.loom.com/share/1aae3177bf9d4bbb918f68575b066406)
 
