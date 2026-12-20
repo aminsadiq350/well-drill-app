@@ -3,12 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\Well;
+use App\Services\WellContextBuilder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class ChatController extends Controller
 {
+    public function __construct(private WellContextBuilder $wellContext)
+    {
+    }
+
     public function chat(Request $request)
     {
         $request->validate([
@@ -25,7 +30,7 @@ class ChatController extends Controller
         $context = $this->buildContext($wellId, $userMessage);
 
         try {
-            Log::info('Sending chat request to Bytez API.', ['endpoint' => $apiUrl, 'model' => $model, 'context' => $context]);
+            Log::info('Sending chat request to Bytez API.', ['endpoint' => $apiUrl, 'model' => $model]);
 
             $response = Http::withHeaders([
                 'Authorization' => $apiKey,
@@ -50,24 +55,17 @@ class ChatController extends Controller
         }
     }
 
-    private function buildContext($wellId, $userMessage)
+    private function buildContext(?int $wellId, string $userMessage): array
     {
-        $systemPrompt = "You are Drill AI, an expert assistant for well drilling data analysis. Answer the user's questions based on the provided well data. Be concise and helpful.";
+        $systemPrompt = 'You are Drill AI, an expert assistant for well drilling data analysis. '
+            . "Answer the user's questions using only the well data provided. Be concise and helpful. "
+            . 'Depths are in metres. When you use a reading, state its depth. '
+            . 'If the data does not contain the answer, say so instead of guessing.';
 
-        $context = [
-            ['role' => 'system', 'content' => $systemPrompt]
-        ];
+        $context = [['role' => 'system', 'content' => $systemPrompt]];
 
-        if ($wellId) {
-            $well = Well::with('wellDataPoints')->find($wellId);
-            if ($well) {
-                $wellDataContext = "Here is the data for the selected well '{$well->name}':\n";
-                // Provide a summary or a few key data points to the model
-                $wellDataContext .= "Total depth records: " . $well->wellDataPoints->count() . ".\n";
-                $wellDataContext .= "Depth ranges from " . $well->wellDataPoints->min('depth') . " to " . $well->wellDataPoints->max('depth') . ".\n";
-                $wellDataContext .= "Average GR value: " . round($well->wellDataPoints->avg('gr'), 2) . ".\n";
-                $context[] = ['role' => 'system', 'content' => $wellDataContext];
-            }
+        if ($wellId && $well = Well::find($wellId)) {
+            $context[] = ['role' => 'system', 'content' => $this->wellContext->build($well, $userMessage)];
         }
 
         $context[] = ['role' => 'user', 'content' => $userMessage];
